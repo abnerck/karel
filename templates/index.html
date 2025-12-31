@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulario de Factura</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(10px, 2vw, 11px);
+      margin: 20px;
+      background: #f8f8f8;
+      color: black;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* ==================== CUADRO PRINCIPAL CON BORDE NEGRO DELGADO ==================== */
+    #invoice-content {
+      max-width: min(1000px, 95vw);
+      margin: 0 auto;
+      width: 100%;
+      background: white;
+      border: 1px solid black;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    /* =========================
+       HEADER
+       ========================= */
+    .header-main {
+      background: #050513;
+      color: white;
+      padding: clamp(8px, 1.2vw, 16px);
+      font-weight: bold;
+      font-size: inherit;
+      vertical-align: middle;
+    }
+
+    .header-row td {
+      height: clamp(110px, 12vw, 160px);
+    }
+
+    .logo-cell {
+      vertical-align: middle;
+      text-align: center;
+      padding: clamp(8px, 1.2vw, 16px);
+      width: 35%;
+    }
+
+    .logo-img {
+      max-height: clamp(100px, 11vw, 150px);
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+
+    .header-title-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      width: 100%;
+      padding: 0 16px;
+    }
+
+    .invoice-title {
+      font-size: clamp(14px, 1.8vw, 22px);
+      font-weight: 900;
+      text-align: center;
+      color: white;
+      letter-spacing: 1px;
+      line-height: 1.2;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    .date-cell {
+      vertical-align: middle;
+      text-align: right;
+      white-space: nowrap;
+      width: 25%;
+      padding-right: clamp(10px, 2vw, 20px);
+    }
+
+    .small-box {
+      background: white;
+      border: 1px solid black;
+      padding: clamp(3px, 0.7vw, 7px);
+      display: inline-block;
+    }
+
+    .small-input {
+      width: min(180px, 20vw);
+      text-align: center;
+      border: none;
+      font-size: 0.9em;
+      font-family: Arial, sans-serif;
+      background: white;
+      outline: none;
+    }
+
+    .small-input[readonly] {
+      background-color: #f5f5f5;
+      color: #333;
+    }
+
+    /* =========================
+       SECCIONES
+       ========================= */
+    .header-section {
+      background: #000000;
+      color: white;
+      padding: clamp(4px, 1vw, 6px);
+      text-align: center;
+      font-weight: bold;
+      font-size: inherit;
+    }
+
+    .label {
+      background: #000102;
+      color: white;
+      padding: clamp(4px, 1vw, 8px);
+      font-weight: bold;
+      text-align: left;
+      font-size: 0.9em;
+    }
+
+    .input-field {
+      padding: clamp(3px, 0.8vw, 6px);
+      border: 1px solid #ccc;
+      background: white;
+    }
+
+    .input-field input, .input-field select {
+      width: 100%;
+      border: none;
+      font-size: inherit;
+      padding: clamp(2px, 0.5vw, 4px);
+      font-family: Arial, sans-serif;
+      background: transparent;
+      outline: none;
+    }
+
+    .small-select {
+      width: min(240px, 25vw);
+      height: clamp(20px, 4vw, 28px);
+      font-size: 0.9em;
+      border: none;
+      font-family: Arial, sans-serif;
+      background: transparent;
+      outline: none;
+    }
+
+    /* =========================
+       TABLA ITEMS
+       ========================= */
+    .table-items {
+      margin-top: clamp(10px, 2vw, 20px);
+      overflow-x: auto;
+    }
+
+    .table-items table { min-width: 600px; }
+
+    .table-items th {
+      background: #000000;
+      color: white;
+      padding: clamp(3px, 0.8vw, 5px);
+      text-align: center;
+      font-size: 0.85em;
+      line-height: 1.2;
+    }
+
+    .table-items td {
+      padding: clamp(2px, 0.5vw, 4px);
+      border-bottom: 1px solid #ddd;
+      vertical-align: middle;
+      background: white;
+    }
+
+    .table-items input {
+      border: none;
+      width: 100%;
+      text-align: center;
+      padding: clamp(1px, 0.3vw, 3px);
+      font-size: 0.9em;
+      font-family: Arial, sans-serif;
+      background: transparent;
+      outline: none;
+    }
+
+    .table-items .precio-cell,
+    .table-items .importe-cell {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .table-items .precio-cell input,
+    .table-items .importe-cell input {
+      text-align: right;
+    }
+
+    .row-even { background: #f5f5f5; }
+    .concepto { width: 35%; }
+
+    /* =========================
+       TOTALES
+       ========================= */
+    .totals-table {
+      margin-top: clamp(10px, 2vw, 20px);
+      width: 100%;
+    }
+
+    .totals-row { text-align: right; }
+
+    .totals-label {
+      font-weight: bold;
+      padding: clamp(4px, 1vw, 10px);
+      text-align: right;
+      font-size: 1em;
+    }
+
+    .totals-value {
+      font-weight: bold;
+      padding: clamp(4px, 1vw, 10px);
+      text-align: right;
+      white-space: nowrap;
+      width: min(150px, 30vw);
+    }
+
+    .totals-value input {
+      display: inline-block;
+      width: min(100px, 20vw);
+      text-align: right;
+      border: none;
+      font-weight: bold;
+      font-size: 1em;
+      font-family: Arial, sans-serif;
+      background: transparent;
+      outline: none;
+    }
+
+    /* =========================
+       BOTONES
+       ========================= */
+    .buttons {
+      margin-top: clamp(20px, 4vw, 40px);
+      text-align: center;
+    }
+
+    .buttons button {
+      padding: clamp(12px, 2vw, 16px) clamp(20px, 3vw, 30px);
+      font-size: clamp(14px, 2vw, 16px);
+      background: #050513;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+      width: min(250px, 50vw);
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .buttons button:hover { 
+      background: #000000; 
+      transform: scale(1.02);
+    }
+
+    /* =========================
+       RESPONSIVE
+       ========================= */
+    @media (max-width: 768px) {
+      body { margin: 10px; font-size: 12px; }
+      #invoice-content { max-width: 100%; padding: 15px; }
+      .header-row td {
+        display: block;
+        width: 100% !important;
+        height: auto !important;
+        text-align: center;
+        padding: 10px 0;
+      }
+      .date-cell {
+        text-align: center !important;
+        padding: 15px 0;
+      }
+      .logo-cell {
+        padding-bottom: 0;
+      }
+      .invoice-title {
+        margin: 10px 0;
+      }
+      .small-box { display: block; margin: 10px auto; }
+      .small-select, .small-input { width: 100%; margin-top: 5px; }
+      .small-box { display: block; margin: 5px 0; }
+      .label { width: 100%; display: block; }
+      .input-field { display: block; width: 100%; margin-bottom: 5px; }
+      .table-items { font-size: 11px; }
+      .table-items th, .table-items td { padding: 3px 2px; }
+    }
+
+    @media (max-width: 480px) {
+      body { margin: 5px; font-size: 11px; }
+      .buttons button { width: 90%; }
+      .table-items { font-size: 10px; }
+    }
+
+    /* =========================
+       PDF EXPORT
+       ========================= */
+    .pdf-export {
+      background: white !important;
+      border: 1px solid black !important;
+      padding: 20mm !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+    }
+
+    /* =========================
+       PRINT
+       ========================= */
+    @media print {
+      @page { 
+        size: A4; 
+        margin: 0;
+      }
+      body { 
+        margin: 0; 
+        padding: 0; 
+        background: white; 
+        font-size: 11pt;
+      }
+      #invoice-content { 
+        width: 210mm;
+        height: 297mm;
+        max-width: 210mm !important;
+        margin: 0 auto;
+        padding: 20mm;
+        border: 1px solid black;
+        box-shadow: none;
+        page-break-inside: avoid;
+      }
+      .buttons { display: none !important; }
+      * { 
+        -webkit-print-color-adjust: exact !important; 
+        print-color-adjust: exact !important; 
+      }
+      table, thead, tbody, tr, td, th { 
+        page-break-inside: avoid !important; 
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="invoice-content">
+    <!-- Encabezado principal -->
+    <table>
+      <tr class="header-row">
+        <td class="header-main logo-cell">
+          <img src="static/img/LOGO_CFSK_COLOR.png" alt="Logo CFSK" class="logo-img" id="company-logo">
+        </td>
+
+        <td class="header-main" style="text-align: center;">
+          <div class="header-title-wrap">
+            <div class="invoice-title">SOLICITUD DE FACTURA</div>
+          </div>
+        </td>
+
+        <td class="header-main date-cell">
+          <div class="small-box">
+            <input type="text" class="small-input" id="fecha" value="30 Diciembre 2025" readonly>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <div style="margin: clamp(8px, 1.5vw, 15px) 0;"></div>
+
+    <!-- Datos de facturación -->
+    <table>
+      <colgroup>
+        <col style="width: 22%;">
+        <col style="width: 78%;">
+      </colgroup>
+
+      <tr>
+        <td colspan="2" class="header-section">DATOS DE FACTURACIÓN</td>
+      </tr>
+      <tr>
+        <td class="label">RAZÓN SOCIAL</td>
+        <td class="input-field"><input type="text" id="razon-social"></td>
+      </tr>
+      <tr class="row-even">
+        <td class="label">RFC</td>
+        <td class="input-field"><input type="text" id="rfc"></td>
+      </tr>
+      <tr>
+        <td class="label">CALLE Y NO.</td>
+        <td class="input-field"><input type="text" id="calle-no"></td>
+      </tr>
+      <tr class="row-even">
+        <td class="label">COLONIA</td>
+        <td class="input-field"><input type="text" id="colonia"></td>
+      </tr>
+      <tr>
+        <td class="label">CIUDAD</td>
+        <td class="input-field"><input type="text" id="ciudad"></td>
+      </tr>
+      <tr class="row-even">
+        <td class="label">C.P.</td>
+        <td class="input-field"><input type="text" id="cp"></td>
+      </tr>
+      <tr>
+        <td class="label">ESTADO</td>
+        <td class="input-field">
+          <select id="estado">
+            <option value="">Seleccione un estado</option>
+            <option>Aguascalientes</option>
+            <option>Baja California</option>
+            <option>Baja California Sur</option>
+            <option>Campeche</option>
+            <option>Chiapas</option>
+            <option>Chihuahua</option>
+            <option>Ciudad de México</option>
+            <option>Coahuila de Zaragoza</option>
+            <option>Colima</option>
+            <option>Durango</option>
+            <option>Estado de México</option>
+            <option>Guanajuato</option>
+            <option>Guerrero</option>
+            <option>Hidalgo</option>
+            <option>Jalisco</option>
+            <option>Michoacán de Ocampo</option>
+            <option>Morelos</option>
+            <option>Nayarit</option>
+            <option>Nuevo León</option>
+            <option>Oaxaca</option>
+            <option>Puebla</option>
+            <option>Querétaro</option>
+            <option>Quintana Roo</option>
+            <option>San Luis Potosí</option>
+            <option>Sinaloa</option>
+            <option>Sonora</option>
+            <option>Tabasco</option>
+            <option>Tamaulipas</option>
+            <option>Tlaxcala</option>
+            <option>Veracruz de Ignacio de la Llave</option>
+            <option>Yucatán</option>
+            <option>Zacatecas</option>
+          </select>
+        </td>
+      </tr>
+      <tr class="row-even">
+        <td class="label">CORREO ELECTRÓNICO</td>
+        <td class="input-field"><input type="email" id="correo-electronico"></td>
+      </tr>
+      <tr>
+        <td class="label">RÉGIMEN</td>
+        <td class="input-field">
+          <select id="regimen">
+            <option value="601" selected>601 - General de Ley Personas Morales</option>
+            <option value="603">603 - Personas Morales con Fines no Lucrativos</option>
+            <option value="605">605 - Sueldos y Salarios e Ingresos Asimilados a Salarios</option>
+            <option value="606">606 - Arrendamiento</option>
+            <option value="607">607 - Régimen de Enajenación o Adquisición de Bienes</option>
+            <option value="608">608 - Demás ingresos</option>
+            <option value="610">610 - Residentes en el Extranjero sin Establecimiento Permanente en México</option>
+            <option value="611">611 - Ingresos por Dividendos (socios y accionistas)</option>
+            <option value="612">612 - Personas Físicas con Actividades Empresariales y Profesionales</option>
+            <option value="614">614 - Ingresos por intereses</option>
+            <option value="615">615 - Régimen de los ingresos por obtención de premios</option>
+            <option value="616">616 - Sin obligaciones fiscales</option>
+            <option value="620">620 - Sociedades Cooperativas de Producción que optan por diferir sus ingresos</option>
+            <option value="621">621 - Incorporación Fiscal</option>
+            <option value="622">622 - Actividades Agrícolas, Ganaderas, Silvícolas y Pesqueras</option>
+            <option value="623">623 - Opcional para Grupos de Sociedades</option>
+            <option value="624">624 - Coordinados</option>
+            <option value="628">628 - Hidrocarburos</option>
+            <option value="629">629 - De los Regímenes Fiscales Preferentes y de las Empresas Multinacionales</option>
+            <option value="630">630 - Enajenación de acciones en bolsa de valores</option>
+          </select>
+        </td>
+      </tr>
+      <tr class="row-even">
+        <td class="label">USO DE CFDI</td>
+        <td class="input-field">
+          <select id="uso-cfdi" style="width: 100%; border: none; font-size: inherit; padding: clamp(2px, 0.5vw, 4px); font-family: Arial, sans-serif;">
+            <option value="G01" selected>G01 - Adquisición de mercancías</option>
+            <option value="G02">G02 - Devoluciones, descuentos o bonificaciones</option>
+            <option value="G03">G03 - Gastos en general</option>
+            <option value="I01">I01 - Construcciones</option>
+            <option value="I04">I04 - Equipo de cómputo y accesorios</option>
+            <option value="P01">P01 - Por definir</option>
+          </select>
+        </td>
+      </tr>
+    </table>
+
+    <div style="margin: clamp(8px, 1.5vw, 15px) 0;"></div>
+
+    <!-- Método, forma de pago y moneda -->
+    <table>
+      <tr>
+        <td style="width: 60%; font-size: 0.95em;">
+          MÉTODO DE PAGO
+          <div class="small-box">
+            <select class="small-select" id="metodo-pago">
+              <option value="PUE" selected>PUE - Pago en una sola exhibición</option>
+              <option value="PPD">PPD - Pago en parcialidades</option>
+            </select>
+          </div>
+          <br>
+          <div style="margin-top: clamp(5px, 1vw, 10px);">
+            FORMA DE PAGO
+            <div class="small-box">
+              <select class="small-select" id="forma-pago">
+                <option value="01" selected>01 - Efectivo</option>
+                <option value="02">02 - Cheque Nominativo</option>
+                <option value="03">03 - Transferencia Electrónica</option>
+                <option value="99">99 - Por Definir</option>
+              </select>
+            </div>
+          </div>
+        </td>
+        <td style="text-align: right; font-size: 0.95em;">
+          MONEDA
+          <div class="small-box">
+            <input type="text" class="small-input" id="moneda" value="MXN" readonly>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <div style="margin: clamp(8px, 1.5vw, 15px) 0;"></div>
+
+    <!-- Tabla de conceptos -->
+    <div class="table-items">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 8%;">CANTIDAD</th>
+            <th style="width: 12%;">CÓDIGO<br>UNIDAD</th>
+            <th style="width: 12%;">CLAVE<br>PRODUCTO</th>
+            <th class="concepto">CONCEPTO</th>
+            <th style="width: 13%;">PRECIO<br>UNITARIO</th>
+            <th style="width: 13%;">IMPORTE<br>BRUTO</th>
+          </tr>
+        </thead>
+        <tbody id="items-body"></tbody>
+      </table>
+    </div>
+
+    <!-- Totales -->
+    <table class="totals-table">
+      <tr class="totals-row">
+        <td class="totals-label">SUBTOTAL</td>
+        <td class="totals-value">$ <input type="text" id="subtotal" readonly value="0.00"></td>
+      </tr>
+      <tr class="totals-row">
+        <td class="totals-label">IVA (16%)</td>
+        <td class="totals-value">$ <input type="text" id="iva" readonly value="0.00"></td>
+      </tr>
+      <tr class="totals-row">
+        <td class="totals-label">TOTAL</td>
+        <td class="totals-value">$ <input type="text" id="total" readonly value="0.00"></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="buttons">
+    <button onclick="generatePDF()">Generar PDF</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    const { jsPDF } = window.jspdf;
+    const numRows = 15;
+    const tbody = document.getElementById('items-body');
+
+    // Crear las filas de la tabla
+    for (let i = 1; i <= numRows; i++) {
+      const tr = document.createElement('tr');
+      if (i % 2 === 0) tr.classList.add('row-even');
+      tr.innerHTML = `
+        <td style="text-align: center;"><input type="text" class="cantidad"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td><input type="text"></td>
+        <td class="precio-cell">$ <input type="text" class="precio"></td>
+        <td class="importe-cell">$ <input type="text" class="importe" readonly></td>
+      `;
+      tbody.appendChild(tr);
+    }
+
+    // Función para formatear número con separadores de miles
+    function formatearNumeroConMiles(numero) {
+      const numRedondeado = Math.round(numero * 100) / 100;
+      const partes = numRedondeado.toString().split('.');
+      partes[0] = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return partes.length > 1 ? partes.join('.') : partes[0] + '.00';
+    }
+
+    // Función para calcular totales
+    async function calcular() {
+      let subtotal = 0;
+
+      document.querySelectorAll('#items-body tr').forEach(tr => {
+        const inputs = tr.querySelectorAll('input');
+
+        const cantStr = inputs[0].value.replace(/["\s,]/g, '');
+        const cant = parseFloat(cantStr) || 0;
+
+        const precStr = inputs[4].value.replace(/["\s,]/g, '');
+        const prec = parseFloat(precStr) || 0;
+
+        const importeNum = cant * prec;
+        inputs[5].value = formatearNumeroConMiles(importeNum);
+        subtotal += importeNum;
+      });
+
+      const ivaRate = 0.16;
+      const ivaNum = subtotal * ivaRate;
+      const totalNum = subtotal + ivaNum;
+
+      document.getElementById('subtotal').value = formatearNumeroConMiles(subtotal);
+      document.getElementById('iva').value = formatearNumeroConMiles(ivaNum);
+      document.getElementById('total').value = formatearNumeroConMiles(totalNum);
+    }
+
+    // Función para formatear cantidad
+    function formatearCantidad(campo) {
+      if (!campo.value.trim()) return;
+      const valor = campo.value.replace(/["\s,]/g, '');
+      const num = parseFloat(valor);
+      if (!isNaN(num) && num >= 0) {
+        campo.value = num.toFixed(2);
+      } else {
+        campo.value = '';
+      }
+    }
+
+    // Función para formatear precio
+    function formatearPrecio(campo) {
+      if (!campo.value.trim()) return;
+      const valor = campo.value.replace(/["\s,]/g, '');
+      const num = parseFloat(valor);
+      if (!isNaN(num) && num >= 0) {
+        campo.value = formatearNumeroConMiles(num);
+      } else {
+        campo.value = '';
+      }
+    }
+
+    // Event listeners para cálculos
+    document.addEventListener('input', (e) => {
+      if (e.target.classList.contains('cantidad') || e.target.classList.contains('precio')) {
+        calcular();
+      }
+    });
+
+    document.addEventListener('focus', function(e) {
+      if (e.target.classList.contains('precio')) {
+        const valor = e.target.value.replace(/,/g, '');
+        e.target.value = valor;
+      }
+    }, true);
+
+    document.addEventListener('blur', function(e) {
+      if (e.target.classList.contains('precio')) {
+        formatearPrecio(e.target);
+        calcular();
+      }
+      if (e.target.classList.contains('cantidad')) {
+        formatearCantidad(e.target);
+        calcular();
+      }
+    }, true);
+
+    // Inicializar cálculo
+    calcular();
+
+    // Función optimizada para generar PDF
+    async function generatePDF() {
+      try {
+        const btn = document.querySelector('button[onclick="generatePDF()"]');
+        const oldText = btn.textContent;
+        btn.textContent = 'Generando PDF...';
+        btn.disabled = true;
+
+        // Obtener el elemento a capturar
+        const element = document.getElementById('invoice-content');
+        
+        // Opciones para html2canvas
+        const options = {
+          scale: 2, // Mejor calidad
+          useCORS: true,
+          logging: false,
+          backgroundColor: '#ffffff',
+          width: element.offsetWidth,
+          height: element.offsetHeight,
+          windowWidth: element.scrollWidth,
+          windowHeight: element.scrollHeight
+        };
+
+        // Capturar el contenido como imagen
+        const canvas = await html2canvas(element, options);
+        
+        // Crear el PDF
+        const pdf = new jsPDF({
+          orientation: 'portrait',
+          unit: 'mm',
+          format: 'a4',
+          compress: true
+        });
+
+        // Dimensiones de la página A4
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+        
+        // Dimensiones del canvas
+        const imgWidth = canvas.width;
+        const imgHeight = canvas.height;
+        
+        // Calcular proporción para que quepa en una página
+        const ratio = Math.min(
+          (pageWidth - 20) / imgWidth,  // Margen de 10mm por lado
+          (pageHeight - 20) / imgHeight // Margen de 10mm por lado
+        );
+        
+        // Dimensiones finales para la imagen
+        const finalWidth = imgWidth * ratio;
+        const finalHeight = imgHeight * ratio;
+        
+        // Calcular posición centrada
+        const x = (pageWidth - finalWidth) / 2;
+        const y = (pageHeight - finalHeight) / 2;
+        
+        // Agregar la imagen al PDF
+        pdf.addImage(
+          canvas.toDataURL('image/jpeg', 1.0),
+          'JPEG',
+          x,
+          y,
+          finalWidth,
+          finalHeight
+        );
+
+        // Guardar el PDF
+        pdf.save('factura_cfsk.pdf');
+        
+        // Restaurar el botón
+        btn.textContent = oldText;
+        btn.disabled = false;
+        
+      } catch (error) {
+        console.error('Error al generar PDF:', error);
+        alert('Error al generar PDF. Por favor, intente nuevamente.');
+        
+        // Asegurarse de restaurar el botón
+        const btn = document.querySelector('button[onclick="generatePDF()"]');
+        btn.textContent = 'Generar PDF';
+        btn.disabled = false;
+      }
+    }
+
+    // Versión alternativa si falla la primera
+    async function generatePDFAlt() {
+      try {
+        const btn = document.querySelector('button[onclick="generatePDF()"]');
+        const oldText = btn.textContent;
+        btn.textContent = 'Generando PDF...';
+        btn.disabled = true;
+
+        // Crear un contenedor temporal con dimensiones exactas
+        const container = document.createElement('div');
+        container.style.position = 'absolute';
+        container.style.left = '-9999px';
+        container.style.top = '0';
+        container.style.width = '210mm';
+        container.style.height = '297mm';
+        container.style.padding = '20mm';
+        container.style.background = 'white';
+        container.style.border = '1px solid black';
+        container.style.boxSizing = 'border-box';
+        
+        // Clonar el contenido
+        const clone = document.getElementById('invoice-content').cloneNode(true);
+        clone.style.width = '100%';
+        clone.style.height = '100%';
+        clone.style.margin = '0';
+        clone.style.padding = '20mm';
+        clone.style.boxSizing = 'border-box';
+        
+        container.appendChild(clone);
+        document.body.appendChild(container);
+
+        // Capturar
+        const canvas = await html2canvas(container, {
+          scale: 2,
+          useCORS: true,
+          logging: false,
+          backgroundColor: '#ffffff'
+        });
+
+        // Limpiar
+        document.body.removeChild(container);
+
+        // Crear PDF
+        const pdf = new jsPDF({
+          orientation: 'portrait',
+          unit: 'mm',
+          format: 'a4'
+        });
+
+        // Agregar imagen que ocupe toda la página
+        pdf.addImage(
+          canvas.toDataURL('image/jpeg', 1.0),
+          'JPEG',
+          0,
+          0,
+          210,
+          297
+        );
+
+        pdf.save('factura_cfsk.pdf');
+        
+        btn.textContent = oldText;
+        btn.disabled = false;
+        
+      } catch (error) {
+        console.error('Error en versión alternativa:', error);
+        alert('Error al generar PDF. Intente nuevamente.');
+        
+        const btn = document.querySelector('button[onclick="generatePDF()"]');
+        btn.textContent = 'Generar PDF';
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
