@@ -1,860 +1,205 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Formulario de Factura</title>
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Consultoría Fiscal SK. Asesoría fiscal, contable, nómina y soluciones empresariales con más de 10 años de experiencia."><meta name="theme-color" content="#173d36"><title>Consultoría Fiscal SK | Tranquilidad fiscal</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><style>
+:root{--ink:#173d36;--paper:#f7f5ef;--muted:#63716b;--line:#dcded5;--bronze:#987a50}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Manrope',Arial,sans-serif;font-size:15px;line-height:1.8}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid var(--bronze);outline-offset:5px}h1,h2,h3,h4,p{margin-top:0}h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.04;letter-spacing:-.035em}.container{width:min(1180px,88%);margin:auto}.topbar{position:sticky;top:0;background:rgba(247,245,239,.97);border-bottom:1px solid var(--line);z-index:20}.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;min-height:96px}.brand{display:flex;align-items:center;gap:14px}.monogram{font-family:Georgia,serif;font-size:33px;letter-spacing:-3px;border:1px solid var(--bronze);width:58px;height:58px;display:grid;place-items:center;padding-right:3px}.brand strong{display:block;font-size:12px;letter-spacing:.13em}.brand small{display:block;font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted)}.nav-links{display:flex;gap:27px;align-items:center;font-size:12px}.nav-contact{border-bottom:1px solid var(--bronze);padding:9px 0}.menu-toggle{display:none;background:none;border:1px solid var(--line);padding:9px 13px;color:var(--ink)}.hero{padding:85px 0 62px}.hero-grid{display:grid;grid-template-columns:1.3fr .8fr;gap:70px;align-items:center}.eyebrow{font-size:10px;font-weight:600;letter-spacing:.23em;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:28px}.eyebrow:before{content:'';width:31px;height:1px;background:var(--bronze)}h1{font-size:clamp(58px,6.5vw,91px);margin-bottom:26px;max-width:700px}h1 em{color:var(--bronze);font-weight:400}.intro{max-width:450px;color:var(--muted);font-size:15px}.actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:30px}.button{display:inline-flex;align-items:center;gap:28px;background:var(--ink);color:#fff;padding:16px 24px;font-size:12px;transition:background .2s}.button:hover{background:#28554a;color:white}.text-link{font-size:12px;border-bottom:1px solid var(--bronze);padding:8px 0}.hero-art{position:relative;background:#173d36;height:480px;overflow:hidden;display:flex;align-items:end;padding:35px;color:#f1eee3}.arch{position:absolute;border:1px solid #638374;width:75%;height:105%;border-radius:240px 240px 0 0;left:12.5%;top:16%;transform:rotate(18deg)}.arch.two{left:29%;top:5%;border-color:#9a9271;transform:rotate(18deg)}.art-mark{position:absolute;top:38px;left:35px;font-size:11px;letter-spacing:.2em}.art-caption{position:relative;font-family:'Cormorant Garamond',Georgia,serif;font-size:42px;line-height:1.1;max-width:300px}.art-caption small{display:block;font-family:'Manrope',Arial,sans-serif;font-size:9px;letter-spacing:.2em;margin-top:18px;text-transform:uppercase}.hero-foot{margin-top:65px;padding-top:23px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;align-items:center;color:var(--muted);font-size:11px}.hero-foot b{font-family:Georgia,serif;font-size:32px;color:var(--ink);font-weight:400;margin-right:10px}.discipline{letter-spacing:.18em;text-transform:uppercase;font-size:10px}.section{padding:95px 0;border-top:1px solid var(--line)}.section-title{font-size:clamp(40px,4.8vw,62px);text-transform:none;max-width:820px;margin-bottom:16px}.section-subtitle{font-size:13px;color:var(--muted);margin-bottom:45px}.content-card{padding:36px 0;border-top:1px solid var(--line);margin-top:26px}.card-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;font-weight:500;letter-spacing:-.02em;margin-bottom:25px}.card-title i{font-size:18px;color:var(--bronze);margin-right:14px}.card-text{max-width:930px;color:var(--muted)}.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.service-title{font-size:13px;font-weight:600;line-height:1.5;margin-bottom:14px}.service-item p,.service-list{font-size:13px;color:var(--muted)}.service-list{padding:0;list-style:none}.service-list li{padding:8px 0;border-bottom:1px solid var(--line)}.service-list li:before{content:'—';margin-right:10px;color:var(--bronze)}#siguiente-nivel{background:#eaece3}#siguiente-nivel>.container{display:grid;grid-template-columns:1fr 1.1fr;column-gap:90px}#siguiente-nivel .section-title{grid-column:1;font-size:52px;text-transform:none}#siguiente-nivel .section-subtitle{grid-column:1}#siguiente-nivel .content-card{grid-column:2;grid-row:1/3;margin:0;padding-top:0;border:0}#quienes-somos .content-card:first-of-type{border:0}#valores{background:var(--ink);color:var(--paper)}#valores .section-subtitle{color:#bfc9bd}.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:35px}.value-item{padding-top:25px;border-top:1px solid #567065}.value-icon{font-size:21px;color:#d4bd91;margin-bottom:25px}.value-title{font-size:11px;letter-spacing:.1em;margin-bottom:15px}.value-description{font-size:12px;color:#c5cec4}.row{display:grid;grid-template-columns:1fr 1fr;gap:30px}.contact-section{background:#eaece3}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px}.contact-section h2{font-size:66px}.contact-lead{color:var(--muted);max-width:390px}.contact-person{font-size:12px;text-transform:uppercase;letter-spacing:.15em;margin-bottom:24px}.contact-link{display:block;padding:20px 0;border-bottom:1px solid #c4cdc0;overflow-wrap:anywhere}.contact-link small{display:block;color:var(--muted);font-size:10px;letter-spacing:.15em;text-transform:uppercase}.contact-link span{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px}.footer{background:var(--ink);color:#c5cec4;padding:30px 0}.footer .container{display:flex;justify-content:space-between;gap:20px;font-size:10px;letter-spacing:.06em}.skip{position:absolute;top:-80px;left:10px;background:white;padding:10px;z-index:30}.skip:focus{top:10px}::selection{background:#d9c7a4;color:var(--ink)}@media(max-width:900px){.nav-links{gap:16px}.hero-grid{gap:35px}.hero-art{height:410px}.services-grid{gap:25px}.contact-grid{gap:40px}#siguiente-nivel>.container{column-gap:40px}}@media(max-width:700px){.nav-wrap{min-height:80px;flex-wrap:wrap;gap:0}.brand strong{font-size:10px}.brand small{font-size:9px}.monogram{width:46px;height:46px;font-size:29px}.menu-toggle{display:block}.nav-links{display:none;width:100%;padding:20px 0;flex-direction:column;align-items:start;gap:13px}.nav-links.open{display:flex}.hero{padding:45px 0}.hero-grid{grid-template-columns:1fr;gap:38px}h1{font-size:60px}.hero-art{height:290px}.arch{width:65%;left:20%;top:12%;height:150%}.arch.two{left:42%;top:0}.art-caption{font-size:35px}.hero-foot{margin-top:35px;align-items:start;flex-direction:column}.section{padding:62px 0}.section-title{font-size:42px}.services-grid,.contact-grid{grid-template-columns:1fr;gap:26px}.values-grid{grid-template-columns:1fr 1fr;gap:25px}.row{grid-template-columns:1fr}.card-title{font-size:29px}#siguiente-nivel>.container{display:block}#siguiente-nivel .section-title{font-size:42px}#siguiente-nivel .content-card{margin-top:30px}.contact-section h2{font-size:48px}.contact-link span{font-size:27px}.footer .container{flex-direction:column}.section-subtitle{margin-bottom:30px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+[aria-hidden="true"]{font-family:Arial,sans-serif}.contact-grid>div{min-width:0}@media(max-width:700px){h1{font-size:clamp(44px,12vw,60px)}} </style></head><body><a class="skip" href="#inicio">Ir al contenido</a><header class="topbar"><div class="container nav-wrap"><a class="brand" href="#inicio" aria-label="Consultoría Fiscal SK, inicio"><span class="monogram">SK</span><span><strong>CONSULTORÍA FISCAL SK</strong><small>Tranquilidad fiscal</small></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation" type="button">Menú <span aria-hidden="true">＋</span></button><nav id="navigation" class="nav-links" aria-label="Navegación principal"><a href="#quienes-somos">La firma</a><a href="#servicios">Servicios</a><a href="#valores">Nuestra esencia</a><a class="nav-contact" href="#contacto">Conversemos <span aria-hidden="true">↗</span></a></nav></div></header><main><section class="hero" id="inicio"><div class="container"><div class="hero-grid"><div><p class="eyebrow">Asesoría fiscal & empresarial</p><h1>La tranquilidad<br>de crecer con<br><em>respaldo.</em></h1><p class="intro">Soluciones fiscales, legales y contables que dan claridad a tus decisiones y acompañan el crecimiento de tu empresa.</p><div class="actions"><a class="button" href="#contacto">Hablemos de tu empresa <span aria-hidden="true">↗</span></a><a class="text-link" href="#servicios">Explorar servicios</a></div></div><div class="hero-art" aria-hidden="true"><span class="art-mark">SK / CONSULTORÍA</span><div class="arch"></div><div class="arch two"></div><div class="art-caption">Visión estratégica.<br>Respaldo profesional.<small>Tu tranquilidad, nuestra prioridad.</small></div></div></div><div class="hero-foot"><span><b>+10</b> años de experiencia profesional</span><span class="discipline">Fiscal &nbsp; / &nbsp; Legal &nbsp; / &nbsp; Corporativo</span><a href="#siguiente-nivel">Conoce nuestro enfoque &nbsp; ↓</a></div></div></section>    <!-- SECCIÓN: SIGUIENTE NIVEL -->
+    <section class="section section-dark" id="siguiente-nivel">
+        <div class="container">
+            <h2 class="section-title">Una visión estratégica para el siguiente nivel.</h2>
+            <p class="section-subtitle">Estrategias para el crecimiento empresarial</p>
 
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: clamp(10px, 2vw, 11px);
-      margin: 20px;
-      background: #f8f8f8;
-      color: black;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-    }
-
-    /* ==================== CUADRO PRINCIPAL CON BORDE NEGRO DELGADO ==================== */
-    #invoice-content {
-      max-width: min(1000px, 95vw);
-      margin: 0 auto;
-      width: 100%;
-      background: white;
-      border: 1px solid black;
-      padding: 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
-
-    /* =========================
-       HEADER
-       ========================= */
-    .header-main {
-      background: #050513;
-      color: white;
-      padding: clamp(8px, 1.2vw, 16px);
-      font-weight: bold;
-      font-size: inherit;
-      vertical-align: middle;
-    }
-
-    .header-row td {
-      height: clamp(110px, 12vw, 160px);
-    }
-
-    .logo-cell {
-      vertical-align: middle;
-      text-align: center;
-      padding: clamp(8px, 1.2vw, 16px);
-      width: 35%;
-    }
-
-    .logo-img {
-      max-height: clamp(100px, 11vw, 150px);
-      max-width: 100%;
-      width: auto;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-      object-fit: contain;
-    }
-
-    .header-title-wrap {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      height: 100%;
-      width: 100%;
-      padding: 0 16px;
-    }
-
-    .invoice-title {
-      font-size: clamp(14px, 1.8vw, 22px);
-      font-weight: 900;
-      text-align: center;
-      color: white;
-      letter-spacing: 1px;
-      line-height: 1.2;
-      margin: 0;
-      text-transform: uppercase;
-    }
-
-    .date-cell {
-      vertical-align: middle;
-      text-align: right;
-      white-space: nowrap;
-      width: 25%;
-      padding-right: clamp(10px, 2vw, 20px);
-    }
-
-    .small-box {
-      background: white;
-      border: 1px solid black;
-      padding: clamp(3px, 0.7vw, 7px);
-      display: inline-block;
-    }
-
-    .small-input {
-      width: min(180px, 20vw);
-      text-align: center;
-      border: none;
-      font-size: 0.9em;
-      font-family: Arial, sans-serif;
-      background: white;
-      outline: none;
-    }
-
-    .small-input[readonly] {
-      background-color: #f5f5f5;
-      color: #333;
-    }
-
-    /* =========================
-       SECCIONES
-       ========================= */
-    .header-section {
-      background: #000000;
-      color: white;
-      padding: clamp(4px, 1vw, 6px);
-      text-align: center;
-      font-weight: bold;
-      font-size: inherit;
-    }
-
-    .label {
-      background: #000102;
-      color: white;
-      padding: clamp(4px, 1vw, 8px);
-      font-weight: bold;
-      text-align: left;
-      font-size: 0.9em;
-    }
-
-    .input-field {
-      padding: clamp(3px, 0.8vw, 6px);
-      border: 1px solid #ccc;
-      background: white;
-    }
-
-    .input-field input, .input-field select {
-      width: 100%;
-      border: none;
-      font-size: inherit;
-      padding: clamp(2px, 0.5vw, 4px);
-      font-family: Arial, sans-serif;
-      background: transparent;
-      outline: none;
-    }
-
-    .small-select {
-      width: min(240px, 25vw);
-      height: clamp(20px, 4vw, 28px);
-      font-size: 0.9em;
-      border: none;
-      font-family: Arial, sans-serif;
-      background: transparent;
-      outline: none;
-    }
-
-    /* =========================
-       TABLA ITEMS
-       ========================= */
-    .table-items {
-      margin-top: clamp(10px, 2vw, 20px);
-      overflow-x: auto;
-    }
-
-    .table-items table { min-width: 600px; }
-
-    .table-items th {
-      background: #000000;
-      color: white;
-      padding: clamp(3px, 0.8vw, 5px);
-      text-align: center;
-      font-size: 0.85em;
-      line-height: 1.2;
-    }
-
-    .table-items td {
-      padding: clamp(2px, 0.5vw, 4px);
-      border-bottom: 1px solid #ddd;
-      vertical-align: middle;
-      background: white;
-    }
-
-    .table-items input {
-      border: none;
-      width: 100%;
-      text-align: center;
-      padding: clamp(1px, 0.3vw, 3px);
-      font-size: 0.9em;
-      font-family: Arial, sans-serif;
-      background: transparent;
-      outline: none;
-    }
-
-    .table-items .precio-cell,
-    .table-items .importe-cell {
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    .table-items .precio-cell input,
-    .table-items .importe-cell input {
-      text-align: right;
-    }
-
-    .row-even { background: #f5f5f5; }
-    .concepto { width: 35%; }
-
-    /* =========================
-       TOTALES
-       ========================= */
-    .totals-table {
-      margin-top: clamp(10px, 2vw, 20px);
-      width: 100%;
-    }
-
-    .totals-row { text-align: right; }
-
-    .totals-label {
-      font-weight: bold;
-      padding: clamp(4px, 1vw, 10px);
-      text-align: right;
-      font-size: 1em;
-    }
-
-    .totals-value {
-      font-weight: bold;
-      padding: clamp(4px, 1vw, 10px);
-      text-align: right;
-      white-space: nowrap;
-      width: min(150px, 30vw);
-    }
-
-    .totals-value input {
-      display: inline-block;
-      width: min(100px, 20vw);
-      text-align: right;
-      border: none;
-      font-weight: bold;
-      font-size: 1em;
-      font-family: Arial, sans-serif;
-      background: transparent;
-      outline: none;
-    }
-
-    /* =========================
-       BOTONES
-       ========================= */
-    .buttons {
-      margin-top: clamp(20px, 4vw, 40px);
-      text-align: center;
-    }
-
-    .buttons button {
-      padding: clamp(12px, 2vw, 16px) clamp(20px, 3vw, 30px);
-      font-size: clamp(14px, 2vw, 16px);
-      background: #050513;
-      color: white;
-      border: none;
-      cursor: pointer;
-      border-radius: 4px;
-      width: min(250px, 50vw);
-      font-weight: bold;
-      transition: background 0.3s;
-    }
-
-    .buttons button:hover { 
-      background: #000000; 
-      transform: scale(1.02);
-    }
-
-    /* =========================
-       RESPONSIVE
-       ========================= */
-    @media (max-width: 768px) {
-      body { margin: 10px; font-size: 12px; }
-      #invoice-content { max-width: 100%; padding: 15px; }
-      .header-row td {
-        display: block;
-        width: 100% !important;
-        height: auto !important;
-        text-align: center;
-        padding: 10px 0;
-      }
-      .date-cell {
-        text-align: center !important;
-        padding: 15px 0;
-      }
-      .logo-cell {
-        padding-bottom: 0;
-      }
-      .invoice-title {
-        margin: 10px 0;
-      }
-      .small-box { display: block; margin: 10px auto; }
-      .small-select, .small-input { width: 100%; margin-top: 5px; }
-      .small-box { display: block; margin: 5px 0; }
-      .label { width: 100%; display: block; }
-      .input-field { display: block; width: 100%; margin-bottom: 5px; }
-      .table-items { font-size: 11px; }
-      .table-items th, .table-items td { padding: 3px 2px; }
-    }
-
-    @media (max-width: 480px) {
-      body { margin: 5px; font-size: 11px; }
-      .buttons button { width: 90%; }
-      .table-items { font-size: 10px; }
-    }
-
-    /* =========================
-       PDF EXPORT
-       ========================= */
-    .pdf-export {
-      background: white !important;
-      border: 1px solid black !important;
-      padding: 20mm !important;
-      margin: 0 !important;
-      box-sizing: border-box !important;
-    }
-
-    /* =========================
-       PRINT
-       ========================= */
-    @media print {
-      @page { 
-        size: A4; 
-        margin: 0;
-      }
-      body { 
-        margin: 0; 
-        padding: 0; 
-        background: white; 
-        font-size: 11pt;
-      }
-      #invoice-content { 
-        width: 210mm;
-        height: 297mm;
-        max-width: 210mm !important;
-        margin: 0 auto;
-        padding: 20mm;
-        border: 1px solid black;
-        box-shadow: none;
-        page-break-inside: avoid;
-      }
-      .buttons { display: none !important; }
-      * { 
-        -webkit-print-color-adjust: exact !important; 
-        print-color-adjust: exact !important; 
-      }
-      table, thead, tbody, tr, td, th { 
-        page-break-inside: avoid !important; 
-      }
-    }
-  </style>
-</head>
-
-<body>
-  <div id="invoice-content">
-    <!-- Encabezado principal -->
-    <table>
-      <tr class="header-row">
-        <td class="header-main logo-cell">
-          <img src="static/img/LOGO_CFSK_COLOR.png" alt="Logo CFSK" class="logo-img" id="company-logo">
-        </td>
-
-        <td class="header-main" style="text-align: center;">
-          <div class="header-title-wrap">
-            <div class="invoice-title">SOLICITUD DE FACTURA</div>
-          </div>
-        </td>
-
-        <td class="header-main date-cell">
-          <div class="small-box">
-            <input type="text" class="small-input" id="fecha" value="30 Diciembre 2025" readonly>
-          </div>
-        </td>
-      </tr>
-    </table>
-
-    <div style="margin: clamp(8px, 1.5vw, 15px) 0;"></div>
-
-    <!-- Datos de facturación -->
-    <table>
-      <colgroup>
-        <col style="width: 22%;">
-        <col style="width: 78%;">
-      </colgroup>
-
-      <tr>
-        <td colspan="2" class="header-section">DATOS DE FACTURACIÓN</td>
-      </tr>
-      <tr>
-        <td class="label">RAZÓN SOCIAL</td>
-        <td class="input-field"><input type="text" id="razon-social"></td>
-      </tr>
-      <tr class="row-even">
-        <td class="label">RFC</td>
-        <td class="input-field"><input type="text" id="rfc"></td>
-      </tr>
-      <tr>
-        <td class="label">CALLE Y NO.</td>
-        <td class="input-field"><input type="text" id="calle-no"></td>
-      </tr>
-      <tr class="row-even">
-        <td class="label">COLONIA</td>
-        <td class="input-field"><input type="text" id="colonia"></td>
-      </tr>
-      <tr>
-        <td class="label">CIUDAD</td>
-        <td class="input-field"><input type="text" id="ciudad"></td>
-      </tr>
-      <tr class="row-even">
-        <td class="label">C.P.</td>
-        <td class="input-field"><input type="text" id="cp"></td>
-      </tr>
-      <tr>
-        <td class="label">ESTADO</td>
-        <td class="input-field">
-          <select id="estado">
-            <option value="">Seleccione un estado</option>
-            <option>Aguascalientes</option>
-            <option>Baja California</option>
-            <option>Baja California Sur</option>
-            <option>Campeche</option>
-            <option>Chiapas</option>
-            <option>Chihuahua</option>
-            <option>Ciudad de México</option>
-            <option>Coahuila de Zaragoza</option>
-            <option>Colima</option>
-            <option>Durango</option>
-            <option>Estado de México</option>
-            <option>Guanajuato</option>
-            <option>Guerrero</option>
-            <option>Hidalgo</option>
-            <option>Jalisco</option>
-            <option>Michoacán de Ocampo</option>
-            <option>Morelos</option>
-            <option>Nayarit</option>
-            <option>Nuevo León</option>
-            <option>Oaxaca</option>
-            <option>Puebla</option>
-            <option>Querétaro</option>
-            <option>Quintana Roo</option>
-            <option>San Luis Potosí</option>
-            <option>Sinaloa</option>
-            <option>Sonora</option>
-            <option>Tabasco</option>
-            <option>Tamaulipas</option>
-            <option>Tlaxcala</option>
-            <option>Veracruz de Ignacio de la Llave</option>
-            <option>Yucatán</option>
-            <option>Zacatecas</option>
-          </select>
-        </td>
-      </tr>
-      <tr class="row-even">
-        <td class="label">CORREO ELECTRÓNICO</td>
-        <td class="input-field"><input type="email" id="correo-electronico"></td>
-      </tr>
-      <tr>
-        <td class="label">RÉGIMEN</td>
-        <td class="input-field">
-          <select id="regimen">
-            <option value="601" selected>601 - General de Ley Personas Morales</option>
-            <option value="603">603 - Personas Morales con Fines no Lucrativos</option>
-            <option value="605">605 - Sueldos y Salarios e Ingresos Asimilados a Salarios</option>
-            <option value="606">606 - Arrendamiento</option>
-            <option value="607">607 - Régimen de Enajenación o Adquisición de Bienes</option>
-            <option value="608">608 - Demás ingresos</option>
-            <option value="610">610 - Residentes en el Extranjero sin Establecimiento Permanente en México</option>
-            <option value="611">611 - Ingresos por Dividendos (socios y accionistas)</option>
-            <option value="612">612 - Personas Físicas con Actividades Empresariales y Profesionales</option>
-            <option value="614">614 - Ingresos por intereses</option>
-            <option value="615">615 - Régimen de los ingresos por obtención de premios</option>
-            <option value="616">616 - Sin obligaciones fiscales</option>
-            <option value="620">620 - Sociedades Cooperativas de Producción que optan por diferir sus ingresos</option>
-            <option value="621">621 - Incorporación Fiscal</option>
-            <option value="622">622 - Actividades Agrícolas, Ganaderas, Silvícolas y Pesqueras</option>
-            <option value="623">623 - Opcional para Grupos de Sociedades</option>
-            <option value="624">624 - Coordinados</option>
-            <option value="628">628 - Hidrocarburos</option>
-            <option value="629">629 - De los Regímenes Fiscales Preferentes y de las Empresas Multinacionales</option>
-            <option value="630">630 - Enajenación de acciones en bolsa de valores</option>
-          </select>
-        </td>
-      </tr>
-      <tr class="row-even">
-        <td class="label">USO DE CFDI</td>
-        <td class="input-field">
-          <select id="uso-cfdi" style="width: 100%; border: none; font-size: inherit; padding: clamp(2px, 0.5vw, 4px); font-family: Arial, sans-serif;">
-            <option value="G01" selected>G01 - Adquisición de mercancías</option>
-            <option value="G02">G02 - Devoluciones, descuentos o bonificaciones</option>
-            <option value="G03">G03 - Gastos en general</option>
-            <option value="I01">I01 - Construcciones</option>
-            <option value="I04">I04 - Equipo de cómputo y accesorios</option>
-            <option value="P01">P01 - Por definir</option>
-          </select>
-        </td>
-      </tr>
-    </table>
-
-    <div style="margin: clamp(8px, 1.5vw, 15px) 0;"></div>
-
-    <!-- Método, forma de pago y moneda -->
-    <table>
-      <tr>
-        <td style="width: 60%; font-size: 0.95em;">
-          MÉTODO DE PAGO
-          <div class="small-box">
-            <select class="small-select" id="metodo-pago">
-              <option value="PUE" selected>PUE - Pago en una sola exhibición</option>
-              <option value="PPD">PPD - Pago en parcialidades</option>
-            </select>
-          </div>
-          <br>
-          <div style="margin-top: clamp(5px, 1vw, 10px);">
-            FORMA DE PAGO
-            <div class="small-box">
-              <select class="small-select" id="forma-pago">
-                <option value="01" selected>01 - Efectivo</option>
-                <option value="02">02 - Cheque Nominativo</option>
-                <option value="03">03 - Transferencia Electrónica</option>
-                <option value="99">99 - Por Definir</option>
-              </select>
+            <div class="content-card fade-in-up">
+                <h3 class="card-title"><i class="fas fa-chart-line"></i> Optimización Estratégica</h3>
+                <p class="card-text">
+                    En el marco de las nuevas reformas fiscales, la optimización de recursos se ha convertido en un componente estratégico esencial para las empresas que buscan mantener su competitividad y cumplir con las obligaciones regulatorias.
+                </p>
+                <p class="card-text">
+                    La implementación de estrategias fiscales adecuadas, como la correcta planificación tributaria, el aprovechamiento de estímulos permitidos por la ley y la revisión oportuna de obligaciones y deducciones, contribuye significativamente a una gestión más eficiente.
+                </p>
             </div>
-          </div>
-        </td>
-        <td style="text-align: right; font-size: 0.95em;">
-          MONEDA
-          <div class="small-box">
-            <input type="text" class="small-input" id="moneda" value="MXN" readonly>
-          </div>
-        </td>
-      </tr>
-    </table>
+        </div>
+    </section>
+    <!-- SECCIÓN: Experiencia que inspira confianza. -->
+    <section class="section section-dark" id="quienes-somos">
+        <div class="container">
+            <h2 class="section-title">Experiencia que inspira confianza.</h2>
+            <p class="section-subtitle">Más de 10 años de experiencia profesional</p>
 
-    <div style="margin: clamp(8px, 1.5vw, 15px) 0;"></div>
+            <div class="content-card fade-in-up">
+                <h3 class="card-title"><i class="fas fa-building"></i> Nuestra Experiencia</h3>
+                <p class="card-text">
+                    Somos una empresa con más de 10 años de experiencia, integrada por una sólida red de especialistas en materia legal, fiscal y corporativa.
+                    Nuestro equipo multidisciplinario está conformado por Abogados y Contadores Fiscalistas altamente capacitados, comprometidos con los más altos estándares de profesionalismo y en constante actualización.
+                </p>
+            </div>
 
-    <!-- Tabla de conceptos -->
-    <div class="table-items">
-      <table>
-        <thead>
-          <tr>
-            <th style="width: 8%;">CANTIDAD</th>
-            <th style="width: 12%;">CÓDIGO<br>UNIDAD</th>
-            <th style="width: 12%;">CLAVE<br>PRODUCTO</th>
-            <th class="concepto">CONCEPTO</th>
-            <th style="width: 13%;">PRECIO<br>UNITARIO</th>
-            <th style="width: 13%;">IMPORTE<br>BRUTO</th>
-          </tr>
-        </thead>
-        <tbody id="items-body"></tbody>
-      </table>
-    </div>
+            <div class="content-card fade-in-up">
+                <h3 class="card-title"><i class="fas fa-handshake"></i> Nuestra Promesa</h3>
 
-    <!-- Totales -->
-    <table class="totals-table">
-      <tr class="totals-row">
-        <td class="totals-label">SUBTOTAL</td>
-        <td class="totals-value">$ <input type="text" id="subtotal" readonly value="0.00"></td>
-      </tr>
-      <tr class="totals-row">
-        <td class="totals-label">IVA (16%)</td>
-        <td class="totals-value">$ <input type="text" id="iva" readonly value="0.00"></td>
-      </tr>
-      <tr class="totals-row">
-        <td class="totals-label">TOTAL</td>
-        <td class="totals-value">$ <input type="text" id="total" readonly value="0.00"></td>
-      </tr>
-    </table>
-  </div>
+                <div class="services-grid">
+                    <div class="service-item">
+                        <h4 class="service-title">Seguridad y Transparencia</h4>
+                        <p>Garantizamos la seguridad jurídica y fiscal de su empresa mediante la ejecución de procedimientos seguros, transparentes y apegados al marco legal vigente.</p>
+                    </div>
 
-  <div class="buttons">
-    <button onclick="generatePDF()">Generar PDF</button>
-  </div>
+                    <div class="service-item">
+                        <h4 class="service-title">Soluciones Integrales</h4>
+                        <p>Ofrecemos un portafolio de servicios con soluciones integrales, innovadoras y personalizadas para cada cliente.</p>
+                    </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+                    <div class="service-item">
+                        <h4 class="service-title">Enfoque en Resultados</h4>
+                        <p>Nuestro objetivo firme es ayudar a optimizar sus recursos de manera estratégica para obtener beneficios tangibles que aseguren su crecimiento continuo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <script>
-    const { jsPDF } = window.jspdf;
-    const numRows = 15;
-    const tbody = document.getElementById('items-body');
+    <!-- SECCIÓN: VALORES -->
+    <section class="section section-black" id="valores">
+        <div class="container">
+            <h2 class="section-title">Lo que nos define.</h2>
+            <p class="section-subtitle">Los principios que guían nuestro trabajo</p>
 
-    // Crear las filas de la tabla
-    for (let i = 1; i <= numRows; i++) {
-      const tr = document.createElement('tr');
-      if (i % 2 === 0) tr.classList.add('row-even');
-      tr.innerHTML = `
-        <td style="text-align: center;"><input type="text" class="cantidad"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td><input type="text"></td>
-        <td class="precio-cell">$ <input type="text" class="precio"></td>
-        <td class="importe-cell">$ <input type="text" class="importe" readonly></td>
-      `;
-      tbody.appendChild(tr);
-    }
+            <div class="values-grid">
+                <div class="value-item fade-in-up">
+                    <div class="value-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h4 class="value-title">COMPROMISO</h4>
+                    <p class="value-description">Compromiso total con nuestros clientes y sus objetivos fiscales y empresariales.</p>
+                </div>
 
-    // Función para formatear número con separadores de miles
-    function formatearNumeroConMiles(numero) {
-      const numRedondeado = Math.round(numero * 100) / 100;
-      const partes = numRedondeado.toString().split('.');
-      partes[0] = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-      return partes.length > 1 ? partes.join('.') : partes[0] + '.00';
-    }
+                <div class="value-item fade-in-up">
+                    <div class="value-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h4 class="value-title">CALIDAD</h4>
+                    <p class="value-description">Excelencia en todos nuestros servicios y atención personalizada.</p>
+                </div>
 
-    // Función para calcular totales
-    async function calcular() {
-      let subtotal = 0;
+                <div class="value-item fade-in-up">
+                    <div class="value-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h4 class="value-title">RESPONSABILIDAD</h4>
+                    <p class="value-description">Responsabilidad en cada asesoría y procedimiento que realizamos.</p>
+                </div>
 
-      document.querySelectorAll('#items-body tr').forEach(tr => {
-        const inputs = tr.querySelectorAll('input');
+                <div class="value-item fade-in-up">
+                    <div class="value-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h4 class="value-title">CONFIANZA</h4>
+                    <p class="value-description">Relaciones basadas en confianza mutua, honestidad y transparencia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        const cantStr = inputs[0].value.replace(/["\s,]/g, '');
-        const cant = parseFloat(cantStr) || 0;
 
-        const precStr = inputs[4].value.replace(/["\s,]/g, '');
-        const prec = parseFloat(precStr) || 0;
 
-        const importeNum = cant * prec;
-        inputs[5].value = formatearNumeroConMiles(importeNum);
-        subtotal += importeNum;
-      });
+    <!-- SECCIÓN: SERVICIOS -->
+    <section class="section section-black" id="servicios">
+        <div class="container">
+            <h2 class="section-title">Soluciones para cada etapa de tu empresa.</h2>
+            <p class="section-subtitle">Nuestros servicios especializados</p>
 
-      const ivaRate = 0.16;
-      const ivaNum = subtotal * ivaRate;
-      const totalNum = subtotal + ivaNum;
+            <div class="content-card fade-in-up">
+                <h3 class="card-title"><i class="fas fa-file-invoice-dollar"></i> Asesoría Fiscal y Contable</h3>
 
-      document.getElementById('subtotal').value = formatearNumeroConMiles(subtotal);
-      document.getElementById('iva').value = formatearNumeroConMiles(ivaNum);
-      document.getElementById('total').value = formatearNumeroConMiles(totalNum);
-    }
+                <div class="services-grid">
+                    <div class="service-item">
+                        <h4 class="service-title">Planificación y Diagnóstico</h4>
+                        <ul class="service-list">
+                            <li>Elaboración de plan de cuentas</li>
+                            <li>Análisis y diagnóstico fiscal</li>
+                            <li>Desarrollo de estrategias fiscales</li>
+                            <li>Proyección fiscal para cierre de ejercicio</li>
+                        </ul>
+                    </div>
 
-    // Función para formatear cantidad
-    function formatearCantidad(campo) {
-      if (!campo.value.trim()) return;
-      const valor = campo.value.replace(/["\s,]/g, '');
-      const num = parseFloat(valor);
-      if (!isNaN(num) && num >= 0) {
-        campo.value = num.toFixed(2);
-      } else {
-        campo.value = '';
-      }
-    }
+                    <div class="service-item">
+                        <h4 class="service-title">Contabilidad y Estados Financieros</h4>
+                        <ul class="service-list">
+                            <li>Preparación de estados financieros</li>
+                            <li>Contabilidad electrónica</li>
+                            <li>Facturación electrónica (ingresos y gastos)</li>
+                        </ul>
+                    </div>
 
-    // Función para formatear precio
-    function formatearPrecio(campo) {
-      if (!campo.value.trim()) return;
-      const valor = campo.value.replace(/["\s,]/g, '');
-      const num = parseFloat(valor);
-      if (!isNaN(num) && num >= 0) {
-        campo.value = formatearNumeroConMiles(num);
-      } else {
-        campo.value = '';
-      }
-    }
+                    <div class="service-item">
+                        <h4 class="service-title">Cumplimiento y Optimización</h4>
+                        <ul class="service-list">
+                            <li>Disminución de la carga tributaria</li>
+                            <li>Presentación de declaraciones</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
 
-    // Event listeners para cálculos
-    document.addEventListener('input', (e) => {
-      if (e.target.classList.contains('cantidad') || e.target.classList.contains('precio')) {
-        calcular();
-      }
-    });
+            <div class="content-card fade-in-up">
+                <h3 class="card-title"><i class="fas fa-users-cog"></i> Gestión de Nómina</h3>
 
-    document.addEventListener('focus', function(e) {
-      if (e.target.classList.contains('precio')) {
-        const valor = e.target.value.replace(/,/g, '');
-        e.target.value = valor;
-      }
-    }, true);
+                <div class="services-grid">
+                    <div class="service-item">
+                        <h4 class="service-title">Administración de Personal</h4>
+                        <ul class="service-list">
+                            <li>Emisión de altas, bajas y modificaciones de salario</li>
+                            <li>Gestión de expedientes, incidencias y contratos</li>
+                            <li>Preparación de nóminas</li>
+                        </ul>
+                    </div>
 
-    document.addEventListener('blur', function(e) {
-      if (e.target.classList.contains('precio')) {
-        formatearPrecio(e.target);
-        calcular();
-      }
-      if (e.target.classList.contains('cantidad')) {
-        formatearCantidad(e.target);
-        calcular();
-      }
-    }, true);
+                    <div class="service-item">
+                        <h4 class="service-title">Cumplimiento de Obligaciones</h4>
+                        <ul class="service-list">
+                            <li>Gestión del pago de cuotas IMSS, RCV, INFONAVIT e ISN incluyendo documentación y cálculo</li>
+                            <li>Declaración de retención de ISR por sueldos y salarios</li>
+                        </ul>
+                    </div>
 
-    // Inicializar cálculo
-    calcular();
+                    <div class="service-item">
+                        <h4 class="service-title">Procesos Digitales</h4>
+                        <ul class="service-list">
+                            <li>Timbrado de recibos de nómina</li>
+                            <li>Envío electrónico de documentación</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
 
-    // Función optimizada para generar PDF
-    async function generatePDF() {
-      try {
-        const btn = document.querySelector('button[onclick="generatePDF()"]');
-        const oldText = btn.textContent;
-        btn.textContent = 'Generando PDF...';
-        btn.disabled = true;
 
-        // Obtener el elemento a capturar
-        const element = document.getElementById('invoice-content');
-        
-        // Opciones para html2canvas
-        const options = {
-          scale: 2, // Mejor calidad
-          useCORS: true,
-          logging: false,
-          backgroundColor: '#ffffff',
-          width: element.offsetWidth,
-          height: element.offsetHeight,
-          windowWidth: element.scrollWidth,
-          windowHeight: element.scrollHeight
-        };
 
-        // Capturar el contenido como imagen
-        const canvas = await html2canvas(element, options);
-        
-        // Crear el PDF
-        const pdf = new jsPDF({
-          orientation: 'portrait',
-          unit: 'mm',
-          format: 'a4',
-          compress: true
-        });
+            <div class="content-card fade-in-up">
+                <h3 class="card-title"><i class="fas fa-tasks"></i> Agilizando la Gestión en Trámites de Obras</h3>
 
-        // Dimensiones de la página A4
-        const pageWidth = pdf.internal.pageSize.getWidth();
-        const pageHeight = pdf.internal.pageSize.getHeight();
-        
-        // Dimensiones del canvas
-        const imgWidth = canvas.width;
-        const imgHeight = canvas.height;
-        
-        // Calcular proporción para que quepa en una página
-        const ratio = Math.min(
-          (pageWidth - 20) / imgWidth,  // Margen de 10mm por lado
-          (pageHeight - 20) / imgHeight // Margen de 10mm por lado
-        );
-        
-        // Dimensiones finales para la imagen
-        const finalWidth = imgWidth * ratio;
-        const finalHeight = imgHeight * ratio;
-        
-        // Calcular posición centrada
-        const x = (pageWidth - finalWidth) / 2;
-        const y = (pageHeight - finalHeight) / 2;
-        
-        // Agregar la imagen al PDF
-        pdf.addImage(
-          canvas.toDataURL('image/jpeg', 1.0),
-          'JPEG',
-          x,
-          y,
-          finalWidth,
-          finalHeight
-        );
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="service-item">
+                            <h4 class="service-title">IDENTIFICAR REQUERIMIENTOS</h4>
+                            <p>Evaluar el perfil del negocio y las características de la obra.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="service-item">
+                            <h4 class="service-title">DEFINIR ESTRATEGIA</h4>
+                            <p>Generar un plan de acción con plazos, costos y recursos.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="service-item">
+                            <h4 class="service-title">PRESENTAR Y DAR SEGUIMIENTO</h4>
+                            <p>Preparar, ingresar, monitorear y atender requerimientos en el proceso.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="service-item">
+                            <h4 class="service-title">OBTENER VALIDACIÓN</h4>
+                            <p>Concluir satisfactoriamente, logrando la acreditación.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-        // Guardar el PDF
-        pdf.save('factura_cfsk.pdf');
-        
-        // Restaurar el botón
-        btn.textContent = oldText;
-        btn.disabled = false;
-        
-      } catch (error) {
-        console.error('Error al generar PDF:', error);
-        alert('Error al generar PDF. Por favor, intente nuevamente.');
-        
-        // Asegurarse de restaurar el botón
-        const btn = document.querySelector('button[onclick="generatePDF()"]');
-        btn.textContent = 'Generar PDF';
-        btn.disabled = false;
-      }
-    }
 
-    // Versión alternativa si falla la primera
-    async function generatePDFAlt() {
-      try {
-        const btn = document.querySelector('button[onclick="generatePDF()"]');
-        const oldText = btn.textContent;
-        btn.textContent = 'Generando PDF...';
-        btn.disabled = true;
-
-        // Crear un contenedor temporal con dimensiones exactas
-        const container = document.createElement('div');
-        container.style.position = 'absolute';
-        container.style.left = '-9999px';
-        container.style.top = '0';
-        container.style.width = '210mm';
-        container.style.height = '297mm';
-        container.style.padding = '20mm';
-        container.style.background = 'white';
-        container.style.border = '1px solid black';
-        container.style.boxSizing = 'border-box';
-        
-        // Clonar el contenido
-        const clone = document.getElementById('invoice-content').cloneNode(true);
-        clone.style.width = '100%';
-        clone.style.height = '100%';
-        clone.style.margin = '0';
-        clone.style.padding = '20mm';
-        clone.style.boxSizing = 'border-box';
-        
-        container.appendChild(clone);
-        document.body.appendChild(container);
-
-        // Capturar
-        const canvas = await html2canvas(container, {
-          scale: 2,
-          useCORS: true,
-          logging: false,
-          backgroundColor: '#ffffff'
-        });
-
-        // Limpiar
-        document.body.removeChild(container);
-
-        // Crear PDF
-        const pdf = new jsPDF({
-          orientation: 'portrait',
-          unit: 'mm',
-          format: 'a4'
-        });
-
-        // Agregar imagen que ocupe toda la página
-        pdf.addImage(
-          canvas.toDataURL('image/jpeg', 1.0),
-          'JPEG',
-          0,
-          0,
-          210,
-          297
-        );
-
-        pdf.save('factura_cfsk.pdf');
-        
-        btn.textContent = oldText;
-        btn.disabled = false;
-        
-      } catch (error) {
-        console.error('Error en versión alternativa:', error);
-        alert('Error al generar PDF. Intente nuevamente.');
-        
-        const btn = document.querySelector('button[onclick="generatePDF()"]');
-        btn.textContent = 'Generar PDF';
-        btn.disabled = false;
-      }
-    }
-  </script>
-</body>
-</html>
+    </div></section><section class="section contact-section" id="contacto"><div class="container contact-grid"><div><p class="eyebrow">El siguiente paso</p><h2>Tu empresa merece<br>un buen <em>respaldo.</em></h2><p class="contact-lead">Más de 10 años brindando tranquilidad fiscal a empresas como la tuya. Conversemos sobre cómo podemos ayudarte.</p></div><div><p class="contact-person">Contacto / Fernando Olvera</p><a class="contact-link" href="tel:+527772205130"><small>Llámanos</small><span>777 220 5130 <span aria-hidden="true">↗</span></span></a><a class="contact-link" href="mailto:folverad@consultoriafiscalsk.com"><small>Escríbenos</small><span>folverad@consultoriafiscalsk.com</span></a><p style="font-size:12px;color:var(--muted);margin-top:24px">Atención profesional para tus necesidades fiscales, contables y empresariales.</p></div></div></section></main><footer class="footer"><div class="container"><span>CONSULTORÍA FISCAL SK · Tranquilidad fiscal</span><a href="#inicio">Volver al inicio ↑</a></div></footer><script>const toggle=document.querySelector('.menu-toggle');const navigation=document.getElementById('navigation');toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));navigation.classList.toggle('open',open)});navigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{toggle.setAttribute('aria-expanded','false');navigation.classList.remove('open')}));</script></body></html>
